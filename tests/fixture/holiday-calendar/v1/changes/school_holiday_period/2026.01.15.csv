@@ -70,7 +70,7 @@ DE,2020/21,winter,DE-BB,2021-02-01,2021-02-06,https://www.kmk.org/fileadmin/Date
 DE,2020/21,easter,DE-BB,2021-03-29,2021-04-09,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
 DE,2020/21,summer,DE-BB,2021-06-24,2021-08-07,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
 DE,2021/22,autumn,DE-BB,2021-10-11,2021-10-23,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2021_22-neu.pdf,upsert,1
-DE,2021/22,christmas,DE-BB,2021-12-23,2021-12-31,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2021_22-neu.pdf,upsert,1
+DE,2021/22,christmas,DE-BB,2021-12-20,2021-12-31,https://mgs.brandenburg.de/sixcms/media.php/9/646_21_Kabinett_Corona_SARS-CoV-2-EindaemmungsVO20211123.pdf,upsert,1
 DE,2021/22,winter,DE-BB,2022-01-31,2022-02-05,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2021_22-neu.pdf,upsert,1
 DE,2021/22,easter,DE-BB,2022-04-11,2022-04-23,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2021_22-neu.pdf,upsert,1
 DE,2021/22,summer,DE-BB,2022-07-07,2022-08-20,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2021_22-neu.pdf,upsert,1
@@ -439,8 +439,7 @@ DE,2019/20,easter,DE-BY,2020-04-06,2020-04-18,https://www.kmk.org/fileadmin/Date
 DE,2019/20,whitsun,DE-BY,2020-06-02,2020-06-13,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER19_20.pdf,upsert,1
 DE,2019/20,summer,DE-BY,2020-07-27,2020-09-07,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER19_20.pdf,upsert,1
 DE,2020/21,autumn,DE-BY,2020-10-31,2020-11-06,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
-DE,2020/21,christmas,DE-BY,2020-12-23,2021-01-09,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
-DE,2020/21,winter,DE-BY,2021-02-15,2021-02-19,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
+DE,2020/21,christmas,DE-BY,2020-12-21,2021-01-09,https://web.archive.org/web/20261127091857/https://greta-fischer-schule.de/include/downloads/29.November_Piazolo.pdf,upsert,1
 DE,2020/21,easter,DE-BY,2021-03-29,2021-04-10,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
 DE,2020/21,whitsun,DE-BY,2021-05-25,2021-06-04,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
 DE,2020/21,summer,DE-BY,2021-07-30,2021-09-13,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
@@ -1079,7 +1078,7 @@ DE,2019/20,whitsun,DE-NI,2020-05-22,2020-05-22,https://www.kmk.org/fileadmin/Dat
 DE,2019/20,whitsun,DE-NI,2020-06-02,2020-06-02,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER19_20.pdf,upsert,1
 DE,2019/20,summer,DE-NI,2020-07-16,2020-08-26,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER19_20.pdf,upsert,1
 DE,2020/21,autumn,DE-NI,2020-10-12,2020-10-23,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
-DE,2020/21,christmas,DE-NI,2020-12-23,2021-01-08,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
+DE,2020/21,christmas,DE-NI,2020-12-21,2021-01-08,https://mk.niedersachsen.de/download/161095,upsert,1
 DE,2020/21,winter,DE-NI,2021-02-01,2021-02-02,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
 DE,2020/21,easter,DE-NI,2021-03-29,2021-04-09,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
 DE,2020/21,whitsun,DE-NI,2021-05-14,2021-05-14,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
@@ -1202,7 +1201,7 @@ DE,2019/20,easter,DE-NW,2020-04-06,2020-04-18,https://www.kmk.org/fileadmin/Date
 DE,2019/20,whitsun,DE-NW,2020-06-02,2020-06-02,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER19_20.pdf,upsert,1
 DE,2019/20,summer,DE-NW,2020-06-29,2020-08-11,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER19_20.pdf,upsert,1
 DE,2020/21,autumn,DE-NW,2020-10-12,2020-10-24,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
-DE,2020/21,christmas,DE-NW,2020-12-23,2021-01-06,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
+DE,2020/21,christmas,DE-NW,2020-12-21,2021-01-08,https://www.schulministerium.nrw/11122020-informationen-zum-angepassten-schulbetrieb-corona-zeiten-hier-regelungen-fuer-die-kommende,upsert,1
 DE,2020/21,easter,DE-NW,2021-03-29,2021-04-10,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
 DE,2020/21,whitsun,DE-NW,2021-05-25,2021-05-25,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
 DE,2020/21,summer,DE-NW,2021-07-05,2021-08-17,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
@@ -1604,9 +1603,9 @@ DE,2019/20,easter,DE-SN,2020-04-10,2020-04-18,https://www.kmk.org/fileadmin/Date
 DE,2019/20,whitsun,DE-SN,2020-05-22,2020-05-22,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER19_20.pdf,upsert,1
 DE,2019/20,summer,DE-SN,2020-07-20,2020-08-28,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER19_20.pdf,upsert,1
 DE,2020/21,autumn,DE-SN,2020-10-19,2020-10-31,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
-DE,2020/21,christmas,DE-SN,2020-12-23,2021-01-02,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
-DE,2020/21,winter,DE-SN,2021-02-08,2021-02-20,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
-DE,2020/21,easter,DE-SN,2021-04-02,2021-04-10,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
+DE,2020/21,christmas,DE-SN,2020-12-19,2021-01-02,https://www.revosax.sachsen.de/vorschrift/18674,upsert,1
+DE,2020/21,winter,DE-SN,2021-01-30,2021-02-06,https://www.revosax.sachsen.de/vorschrift/18674,upsert,1
+DE,2020/21,easter,DE-SN,2021-03-27,2021-04-10,https://www.revosax.sachsen.de/vorschrift/18674,upsert,1
 DE,2020/21,whitsun,DE-SN,2021-05-14,2021-05-14,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
 DE,2020/21,summer,DE-SN,2021-07-26,2021-09-03,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
 DE,2021/22,autumn,DE-SN,2021-10-18,2021-10-30,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2021_22-neu.pdf,upsert,1
@@ -1737,7 +1736,7 @@ DE,2020/21,easter,DE-ST,2021-03-29,2021-04-03,https://www.kmk.org/fileadmin/Date
 DE,2020/21,whitsun,DE-ST,2021-05-10,2021-05-22,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
 DE,2020/21,summer,DE-ST,2021-07-22,2021-09-01,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
 DE,2021/22,autumn,DE-ST,2021-10-25,2021-10-30,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2021_22-neu.pdf,upsert,1
-DE,2021/22,christmas,DE-ST,2021-12-22,2022-01-08,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2021_22-neu.pdf,upsert,1
+DE,2021/22,christmas,DE-ST,2021-12-20,2022-01-08,https://presse.sachsen-anhalt.de/wp-content/uploads/pdf/staatskanzlei_23_11_2021_Pressemitteilung_praesenzpflicht-wird-aufgehoben-weihnachtsferien-in-sachsen-anhalt-beginnen-frueher.pdf,upsert,1
 DE,2021/22,winter,DE-ST,2022-02-12,2022-02-19,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2021_22-neu.pdf,upsert,1
 DE,2021/22,easter,DE-ST,2022-04-11,2022-04-16,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2021_22-neu.pdf,upsert,1
 DE,2021/22,whitsun,DE-ST,2022-05-23,2022-05-28,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2021_22-neu.pdf,upsert,1
@@ -1855,7 +1854,7 @@ DE,2019/20,whitsun,DE-TH,2020-05-22,2020-05-22,https://www.kmk.org/fileadmin/Dat
 DE,2019/20,summer,DE-TH,2020-07-20,2020-08-29,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER19_20.pdf,upsert,1
 DE,2020/21,autumn,DE-TH,2020-10-17,2020-10-30,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
 DE,2020/21,christmas,DE-TH,2020-12-23,2021-01-02,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
-DE,2020/21,winter,DE-TH,2021-02-08,2021-02-13,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
+DE,2020/21,winter,DE-TH,2021-01-25,2021-01-30,https://web.archive.org/web/20210116034254/https://bildung.thueringen.de/schule/schulwesen/ferien/,upsert,1
 DE,2020/21,easter,DE-TH,2021-03-29,2021-04-10,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
 DE,2020/21,whitsun,DE-TH,2021-05-14,2021-05-14,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1
 DE,2020/21,summer,DE-TH,2021-07-26,2021-09-04,https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2020_21-neu.pdf,upsert,1

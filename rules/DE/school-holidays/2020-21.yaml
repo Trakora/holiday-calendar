@@ -23,8 +23,7 @@ periods:
     summer: 2021-07-29/2021-09-11
   DE-BY:
     autumn: 2020-10-31/2020-11-06
-    christmas: 2020-12-23/2021-01-09
-    winter: 2021-02-15/2021-02-19  # Frühjahrsferien (Fasching), KMK lists them in the Easter column
+    christmas: { dates: 2020-12-21/2021-01-09, source: https://web.archive.org/web/20261127091857/https://greta-fischer-schule.de/include/downloads/29.November_Piazolo.pdf }
     easter: 2021-03-29/2021-04-10
     whitsun: 2021-05-25/2021-06-04
     summer: 2021-07-30/2021-09-13
@@ -56,14 +55,14 @@ periods:
     summer: 2021-06-21/2021-07-31
   DE-NI:
     autumn: 2020-10-12/2020-10-23
-    christmas: 2020-12-23/2021-01-08
+    christmas: { dates: 2020-12-21/2021-01-08, source: https://mk.niedersachsen.de/download/161095 }
     winter: 2021-02-01/2021-02-02
     easter: 2021-03-29/2021-04-09
     whitsun: [2021-05-14, 2021-05-25]
     summer: 2021-07-22/2021-09-01
   DE-NW:
     autumn: 2020-10-12/2020-10-24
-    christmas: 2020-12-23/2021-01-06
+    christmas: { dates: 2020-12-21/2021-01-08, source: https://www.schulministerium.nrw/11122020-informationen-zum-angepassten-schulbetrieb-corona-zeiten-hier-regelungen-fuer-die-kommende }
     easter: 2021-03-29/2021-04-10
     whitsun: 2021-05-25
     summer: 2021-07-05/2021-08-17
@@ -89,9 +88,9 @@ periods:
     summer: 2021-07-19/2021-08-27
   DE-SN:
     autumn: 2020-10-19/2020-10-31
-    christmas: 2020-12-23/2021-01-02
-    winter: 2021-02-08/2021-02-20
-    easter: 2021-04-02/2021-04-10
+    christmas: { dates: 2020-12-19/2021-01-02, source: https://www.revosax.sachsen.de/vorschrift/18674 }
+    winter: { dates: 2021-01-30/2021-02-06, source: https://www.revosax.sachsen.de/vorschrift/18674 }
+    easter: { dates: 2021-03-27/2021-04-10, source: https://www.revosax.sachsen.de/vorschrift/18674 }
     whitsun: 2021-05-14
     summer: 2021-07-26/2021-09-03
   DE-ST:
@@ -104,7 +103,7 @@ periods:
   DE-TH:
     autumn: 2020-10-17/2020-10-30
     christmas: 2020-12-23/2021-01-02
-    winter: 2021-02-08/2021-02-13
+    winter: { dates: 2021-01-25/2021-01-30, source: https://web.archive.org/web/20210116034254/https://bildung.thueringen.de/schule/schulwesen/ferien/ }
     easter: 2021-03-29/2021-04-10
     whitsun: 2021-05-14
     summer: 2021-07-26/2021-09-04

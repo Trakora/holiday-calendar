@@ -14,6 +14,10 @@ DE-NW,DE,DE-NW,North Rhine-Westphalia,Nordrhein-Westfalen,North Rhine-Westphalia
 DE-RP,DE,DE-RP,Rhineland-Palatinate,Rheinland-Pfalz,Rhineland-Palatinate,Rheinland-Pfalz,2009-08-01,2029-07-31
 DE-SH,DE,DE-SH,Schleswig-Holstein,Schleswig-Holstein,Schleswig-Holstein,Schleswig-Holstein,2009-08-01,2029-07-31
 DE-SL,DE,DE-SL,Saarland,Saarland,Saarland,Saarland,2009-08-01,2029-07-31
-DE-SN,DE,DE-SN,Saxony,Sachsen,Saxony,Sachsen,2009-08-01,2029-07-31
+DE-SN,DE,DE-SN,"Saxony, municipalities without Corpus Christi","Sachsen, Gemeinden ohne Fronleichnam",Saxony,Sachsen,2009-08-01,2029-07-31
+DE-SN-FL,DE,DE-SN,"Saxony, municipalities with Corpus Christi","Sachsen, Gemeinden mit Fronleichnam",Saxony,Sachsen,2009-08-01,2029-07-31
+DE-SN-FT,DE,DE-SN,"Saxony, Corpus Christi only in some localities","Sachsen, Fronleichnam nur in einzelnen Ortsteilen",Saxony,Sachsen,2009-08-01,2029-07-31
 DE-ST,DE,DE-ST,Saxony-Anhalt,Sachsen-Anhalt,Saxony-Anhalt,Sachsen-Anhalt,2009-08-01,2029-07-31
-DE-TH,DE,DE-TH,Thuringia,Thüringen,Thuringia,Thüringen,2009-08-01,2029-07-31
+DE-TH,DE,DE-TH,"Thuringia, municipalities without Corpus Christi","Thüringen, Gemeinden ohne Fronleichnam",Thuringia,Thüringen,2009-08-01,2029-07-31
+DE-TH-FL,DE,DE-TH,"Thuringia, municipalities with Corpus Christi","Thüringen, Gemeinden mit Fronleichnam",Thuringia,Thüringen,2009-08-01,2029-07-31
+DE-TH-FT,DE,DE-TH,"Thuringia, Corpus Christi only in some localities","Thüringen, Fronleichnam nur in einzelnen Ortsteilen",Thuringia,Thüringen,2009-08-01,2029-07-31

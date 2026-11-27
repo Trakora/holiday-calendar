@@ -104,9 +104,46 @@ holidays:
     name_local: Fronleichnam
     easter: 60
     in: [DE-BW, DE-BY, DE-HE, DE-NW, DE-RP, DE-SL]
-    note: >-
-      In parts of Saxony and Thuringia, Corpus Christi applies only in some
-      municipalities. These are not included yet.
+
+  - id: corpus-christi
+    name: Corpus Christi
+    name_local: Fronleichnam
+    easter: 60
+    in: [DE-SN-FL]
+    level: municipal
+    legal_basis: § 1 Abs. 1 SächsSFG and FronleichnamsVO of 4 May 1993, amended 30 May 1995
+    source: https://www.revosax.sachsen.de/vorschrift/4142-FronleichnamsVO
+
+  - id: corpus-christi
+    name: Corpus Christi
+    name_local: Fronleichnam
+    easter: 60
+    in: [DE-SN-FT]
+    level: municipal
+    partial: true
+    legal_basis: § 1 Abs. 1 SächsSFG and FronleichnamsVO of 4 May 1993, amended 30 May 1995
+    source: https://www.revosax.sachsen.de/vorschrift/4142-FronleichnamsVO
+    note: Only in some localities of each municipality, listed in region-profiles.csv
+
+  - id: corpus-christi
+    name: Corpus Christi
+    name_local: Fronleichnam
+    easter: 60
+    in: [DE-TH-FL]
+    level: municipal
+    legal_basis: § 10 Abs. 1 ThürFGtG
+    source: https://parldok.thueringer-landtag.de/ParlDok/dokument/11487/gesetz-und-verordnungsblatt-nr-35-1994.pdf
+
+  - id: corpus-christi
+    name: Corpus Christi
+    name_local: Fronleichnam
+    easter: 60
+    in: [DE-TH-FT]
+    level: municipal
+    partial: true
+    legal_basis: § 10 Abs. 1 ThürFGtG
+    source: https://parldok.thueringer-landtag.de/ParlDok/dokument/11487/gesetz-und-verordnungsblatt-nr-35-1994.pdf
+    note: Only in some localities of each municipality, listed in region-profiles.csv
 
   - id: augsburg-peace-festival
     name: Augsburg Peace Festival

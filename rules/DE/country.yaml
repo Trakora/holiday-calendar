@@ -40,6 +40,24 @@ profiles:
   DE-BY-AU:
     name: Augsburg
     name_local: Augsburg
+  DE-SN:
+    name: Saxony, municipalities without Corpus Christi
+    name_local: Sachsen, Gemeinden ohne Fronleichnam
+  DE-SN-FL:
+    name: Saxony, municipalities with Corpus Christi
+    name_local: Sachsen, Gemeinden mit Fronleichnam
+  DE-SN-FT:
+    name: Saxony, Corpus Christi only in some localities
+    name_local: Sachsen, Fronleichnam nur in einzelnen Ortsteilen
+  DE-TH:
+    name: Thuringia, municipalities without Corpus Christi
+    name_local: Thüringen, Gemeinden ohne Fronleichnam
+  DE-TH-FL:
+    name: Thuringia, municipalities with Corpus Christi
+    name_local: Thüringen, Gemeinden mit Fronleichnam
+  DE-TH-FT:
+    name: Thuringia, Corpus Christi only in some localities
+    name_local: Thüringen, Fronleichnam nur in einzelnen Ortsteilen
 
 regions:
   type: municipality

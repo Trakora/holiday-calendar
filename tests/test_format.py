@@ -151,3 +151,51 @@ def test_failed_expectation_is_reported(tmp_path):
     assert load_country(folder).failed_expectations() == [
         "XX 2026-01-02 XX-B: expected holiday test-day, found none"
     ]
+
+
+def test_partial_holidays_are_separate(tmp_path):
+    folder = make_country(tmp_path, [rule(**{"in": ["XX-A-1"], "partial": True, "level": "municipal"})], **{
+        "expected.yaml": "- { date: 2026-01-01, profile: XX-A-1, holiday: null, partial_holiday: test-day }\n",
+    })
+    country = load_country(folder)
+    assert country.failed_expectations() == []
+    assert country.public_holidays(2026, 2026) == []
+    assert [(d, p) for d, p, _ in country.public_holidays(2026, 2026, partial=True)] == [(date(2026, 1, 1), "XX-A-1")]
+    assert country.holidays_on("XX-A-1", date(2026, 1, 1)) == []
+    assert country.partial_holidays_on("XX-A-1", date(2026, 1, 1)) == ["test-day"]
+
+
+@pytest.mark.parametrize("broken, message", [
+    ({"partial": "yes", "in": ["XX-A"]}, "partial must be true or false"),
+    ({"partial": True}, "cannot be national"),
+])
+def test_broken_partial_rules_are_rejected(tmp_path, broken, message):
+    with pytest.raises(FormatError, match=message):
+        load_country(make_country(tmp_path, [rule(**broken)]))
+
+
+def test_region_profiles_carry_a_note(tmp_path):
+    folder = make_country(tmp_path, [rule()], meta={"regions": {"type": "municipality"}}, **{
+        "regions.csv": REGIONS,
+        "region-profiles.csv": "code,calendar_profile_id,valid_from,valid_until,note,note_local\n001,XX-A-1,,,Only in the old town,Nur in der Altstadt\n",
+    })
+    [assignment] = load_country(folder).region_profiles
+    assert (assignment.note, assignment.note_local) == ("Only in the old town", "Nur in der Altstadt")
+
+
+def test_school_holiday_period_with_its_own_source(tmp_path):
+    folder = make_country(tmp_path, [rule()], **{
+        "school-holidays__2026-27.yaml": "source: https://example.org/calendar\n" + school_year(
+            "  XX-A:\n    summer: { dates: 2027-07-01/2027-08-10, source: https://example.org/change }\n"
+            "  XX-B:\n    summer: 2027-07-05/2027-08-14\n"),
+    })
+    sources = {p.applies_to: p.source for p in load_country(folder).school_periods}
+    assert sources == {"XX-A": "https://example.org/change", "XX-B": "https://example.org/calendar"}
+
+
+def test_school_holiday_period_with_a_source_needs_dates(tmp_path):
+    folder = make_country(tmp_path, [rule()], **{
+        "school-holidays__2026-27.yaml": school_year("  XX-A:\n    summer: { source: https://example.org/change }\n"),
+    })
+    with pytest.raises(FormatError, match="needs dates and source"):
+        load_country(folder)

@@ -95,6 +95,7 @@ Each entry is one rule. A holiday whose regions or validity changed over time ha
 | `in` | required, codes as above |
 | `level` | `national`, `subdivision` or `municipal`. Default: `national` for the country code, `subdivision` otherwise |
 | `from`, `until` | first and last day the rule applies, both inclusive |
+| `partial` | `true` if the holiday applies only in some localities of each region, named in `region-profiles.csv`. The tables then list it apart from the public holidays. Not for national rules |
 | `legal_basis`, `source`, `note` | where the rule comes from. Please always give a source |
 
 Date rules:
@@ -128,7 +129,7 @@ periods:
     ...
 ```
 
-Under `periods`, each code (as above) lists its school holidays. A value is a single date, an interval `first/last` (both inclusive, as the authority publishes it), or a list of both. Holidays belong to the school year they end in, so summer holidays are in the file of the school year before them.
+Under `periods`, each code (as above) lists its school holidays. A value is a single date, an interval `first/last` (both inclusive, as the authority publishes it), or a list of both. Where a period has a source other than the file's, write it as `{ dates: 2020-12-19/2021-01-02, source: https://... }`. Holidays belong to the school year they end in, so summer holidays are in the file of the school year before them.
 
 A file must cover the whole school year for every code it lists. Inside the school years with a file, a day without school holidays counts as a school day. Outside, school holidays are unknown and the built tables leave them empty.
 
@@ -152,12 +153,13 @@ Regions below the subdivision level, in Germany the municipalities. Only needed 
 Regions whose profile is not their subdivision's, with validity periods. Every region not listed, and every day outside a listed period, uses the subdivision's profile.
 
 ```csv
-code,calendar_profile_id,valid_from,valid_until
-09572115,DE-BY-MH,,2013-12-31
-09572115,DE-BY-MH,2025-01-01,
+code,calendar_profile_id,valid_from,valid_until,note,note_local
+09572115,DE-BY-MH,,2013-12-31,,
+09572115,DE-BY-MH,2025-01-01,,,
+14625020,DE-SN-FT,,,"Corpus Christi only in Bloaschütz, Bolbritz, ...","Fronleichnam nur in Bloaschütz, Bolbritz, ..."
 ```
 
-Empty `valid_from` means from the start of the data, empty `valid_until` means open-ended. Periods of one region must not overlap, and the profile must belong to the region's subdivision.
+Empty `valid_from` means from the start of the data, empty `valid_until` means open-ended. Periods of one region must not overlap, and the profile must belong to the region's subdivision. `note` and `note_local` (optional) name the localities of a `partial` holiday, in English and in the language of the country.
 
 ## expected.yaml
 
@@ -167,9 +169,10 @@ Known dates that must hold. They are the tests for the data: add one for every r
 - { date: 2026-08-15, region: "09162000", holiday: assumption-day }  # Munich
 - { date: 2026-08-15, profile: DE-BY, holiday: null }
 - { date: 2026-10-26, profile: DE-BW, school_holiday: autumn }
+- { date: 2027-05-27, region: "14625020", holiday: null, partial_holiday: corpus-christi }  # Bautzen
 ```
 
-Each entry has a `date`, either a `profile` or a `region` code, and `holiday` and/or `school_holiday`: the expected ID, or `null` for none.
+Each entry has a `date`, either a `profile` or a `region` code, and at least one of `holiday`, `partial_holiday` and `school_holiday`: the expected ID, or `null` for none.
 
 ## Checks
 
@@ -178,6 +181,7 @@ Each entry has a `date`, either a `profile` or a `region` code, and `holiday` an
 - required fields, valid codes, dates and IDs
 - every `in` and every code in `school-holidays/` matches at least one profile
 - rules with the same `id` have the same names, and no ID is both a public and a school holiday
+- `partial` is true or false and not set on a national rule
 - school holidays start inside their school year and do not overlap within a profile
 - every region has a known subdivision, codes are unique, numbers are numbers
 - region profiles belong to the region's subdivision and do not overlap

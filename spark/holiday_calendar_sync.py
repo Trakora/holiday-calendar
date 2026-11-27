@@ -65,7 +65,11 @@ def _read(spark, base_url: str, change: dict, tables: dict):
         [T.StructField(c["name"], SPARK_TYPES[c["type"]]) for c in tables[change["table"]]["columns"]]
         + [T.StructField("_op", T.StringType()), T.StructField("_release_seq", T.IntegerType())]
     )
-    rows = pq.read_table(io.BytesIO(content)).select(schema.fieldNames()).to_pylist()
+    data = pq.read_table(io.BytesIO(content))
+    missing = [name for name in schema.fieldNames() if name not in data.column_names]
+    rows = data.select([name for name in schema.fieldNames() if name in data.column_names]).to_pylist()
+    for row in rows:
+        row.update(dict.fromkeys(missing))
     return spark.createDataFrame(rows, schema)
 
 

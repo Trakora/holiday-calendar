@@ -6,7 +6,11 @@ DE,assumption-day,Assumption Day,Mariä Himmelfahrt,08-15,DE-SL,subdivision,,,,,
 DE,augsburg-peace-festival,Augsburg Peace Festival,Augsburger Hohes Friedensfest,08-08,DE-BY-AU,municipal,,,Art. 1 Abs. 2 BayFTG,https://www.gesetze-bayern.de/Content/Document/BayFTG-1,,upsert,1
 DE,childrens-day,World Children's Day,Weltkindertag,09-20,DE-TH,subdivision,2019-01-01,,"Thüringer Feier- und Gedenktagsgesetz, amended 2019",,,upsert,1
 DE,christmas-day,Christmas Day,1. Weihnachtstag,12-25,DE,national,,,,,,upsert,1
-DE,corpus-christi,Corpus Christi,Fronleichnam,Easter Sunday +60,"DE-BW, DE-BY, DE-HE, DE-NW, DE-RP, DE-SL",subdivision,,,,,"In parts of Saxony and Thuringia, Corpus Christi applies only in some municipalities. These are not included yet.",upsert,1
+DE,corpus-christi,Corpus Christi,Fronleichnam,Easter Sunday +60,"DE-BW, DE-BY, DE-HE, DE-NW, DE-RP, DE-SL",subdivision,,,,,,upsert,1
+DE,corpus-christi,Corpus Christi,Fronleichnam,Easter Sunday +60,DE-SN-FL,municipal,,,"§ 1 Abs. 1 SächsSFG and FronleichnamsVO of 4 May 1993, amended 30 May 1995",https://www.revosax.sachsen.de/vorschrift/4142-FronleichnamsVO,,upsert,1
+DE,corpus-christi,Corpus Christi,Fronleichnam,Easter Sunday +60,DE-SN-FT,municipal,,,"§ 1 Abs. 1 SächsSFG and FronleichnamsVO of 4 May 1993, amended 30 May 1995",https://www.revosax.sachsen.de/vorschrift/4142-FronleichnamsVO,"Only in some localities of each municipality, listed in region-profiles.csv",upsert,1
+DE,corpus-christi,Corpus Christi,Fronleichnam,Easter Sunday +60,DE-TH-FL,municipal,,,§ 10 Abs. 1 ThürFGtG,https://parldok.thueringer-landtag.de/ParlDok/dokument/11487/gesetz-und-verordnungsblatt-nr-35-1994.pdf,,upsert,1
+DE,corpus-christi,Corpus Christi,Fronleichnam,Easter Sunday +60,DE-TH-FT,municipal,,,§ 10 Abs. 1 ThürFGtG,https://parldok.thueringer-landtag.de/ParlDok/dokument/11487/gesetz-und-verordnungsblatt-nr-35-1994.pdf,"Only in some localities of each municipality, listed in region-profiles.csv",upsert,1
 DE,easter-monday,Easter Monday,Ostermontag,Easter Sunday +1,DE,national,,,,,,upsert,1
 DE,easter-sunday,Easter Sunday,Ostersonntag,Easter Sunday,DE-BB,subdivision,,,,,,upsert,1
 DE,epiphany,Epiphany,Heilige Drei Könige,01-06,"DE-BW, DE-BY, DE-ST",subdivision,,,,,,upsert,1

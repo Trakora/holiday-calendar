@@ -53,6 +53,7 @@ class Rule:
     legal_basis: str | None
     source: str | None
     note: str | None
+    partial: bool = False
 
     def dates_in(self, year: int) -> list[date]:
         """The rule's dates in a year, empty if it does not apply that year."""
@@ -117,6 +118,8 @@ class RegionProfile:
     profile: str
     valid_from: date | None
     valid_until: date | None
+    note: str | None = None
+    note_local: str | None = None
 
 
 @dataclass(slots=True)
@@ -140,11 +143,12 @@ class Country:
     region_profiles: list[RegionProfile] = field(default_factory=list)
     expectations: list[dict] = field(default_factory=list)
 
-    def public_holidays(self, first_year: int, last_year: int) -> list[tuple[date, str, Rule]]:
-        """(date, profile, rule) for every public holiday in the years."""
+    def public_holidays(self, first_year: int, last_year: int, partial: bool = False) -> list[tuple[date, str, Rule]]:
+        """(date, profile, rule) for every public holiday in the years. With partial=True,
+        the holidays that apply only in parts of the regions instead."""
         return [(day, profile, rule)
                 for year in range(first_year, last_year + 1)
-                for rule in self.rules
+                for rule in self.rules if rule.partial == partial
                 for day in rule.dates_in(year)
                 for profile in rule.profiles]
 
@@ -172,8 +176,12 @@ class Country:
                 return assignment.profile
         return self.regions[code].subdivision
 
-    def holidays_on(self, profile: str, day: date) -> list[str]:
-        return [rule.holiday_id for rule in self.rules if profile in rule.profiles and day in rule.dates_in(day.year)]
+    def holidays_on(self, profile: str, day: date, partial: bool = False) -> list[str]:
+        return [rule.holiday_id for rule in self.rules
+                if rule.partial == partial and profile in rule.profiles and day in rule.dates_in(day.year)]
+
+    def partial_holidays_on(self, profile: str, day: date) -> list[str]:
+        return self.holidays_on(profile, day, partial=True)
 
     def school_holidays_on(self, profile: str, day: date) -> list[str]:
         return [p.holiday_id for p in self.school_periods if profile in p.profiles and p.start <= day <= p.end]
@@ -185,7 +193,8 @@ class Country:
             day = entry["date"]
             profile = entry.get("profile") or self.profile_of(entry["region"], day)
             where = entry.get("region") or profile
-            for key, actual in (("holiday", self.holidays_on), ("school_holiday", self.school_holidays_on)):
+            for key, actual in (("holiday", self.holidays_on), ("partial_holiday", self.partial_holidays_on),
+                                ("school_holiday", self.school_holidays_on)):
                 if key not in entry:
                     continue
                 found = actual(profile, day)
@@ -324,8 +333,14 @@ def _rule(raw: dict, country: Country, file: str) -> Rule:
     if valid_from and valid_until and valid_from > valid_until:
         raise FormatError(f"{where}: from is after until")
 
+    partial = raw.get("partial", False)
+    if not isinstance(partial, bool):
+        raise FormatError(f"{where}: partial must be true or false")
+    if partial and level == "national":
+        raise FormatError(f"{where}: a partial rule cannot be national")
+
     return Rule(holiday_id, raw["name"], raw["name_local"], kind, value, applies_to, tuple(matched), level,
-                valid_from, valid_until, raw.get("legal_basis"), raw.get("source"), raw.get("note"))
+                valid_from, valid_until, raw.get("legal_basis"), raw.get("source"), raw.get("note"), partial)
 
 
 def _date_rule(key: str, value, where: str) -> tuple[str, tuple]:
@@ -377,13 +392,18 @@ def _school_year(path: Path, country: Country) -> list[SchoolPeriod]:
         for holiday_id, value in (holidays or {}).items():
             if holiday_id not in country.school_holidays:
                 raise FormatError(f"{where} {applies_to}: {holiday_id} is not listed under school_holidays in country.yaml")
+            source = data.get("source")
+            if isinstance(value, dict):
+                if not value.get("dates") or not value.get("source"):
+                    raise FormatError(f"{where} {applies_to} {holiday_id}: a period with its own source needs dates and source")
+                value, source = value["dates"], value["source"]
             for part in value if isinstance(value, list) else [value]:
                 start, end = _interval(part, f"{where} {applies_to} {holiday_id}")
                 # Summer holidays belong to the school year they end, even where they start
                 # in August (Bavaria). Nothing starts before the school year.
                 if not first <= start <= last + timedelta(days=62):
                     raise FormatError(f"{where} {applies_to} {holiday_id}: {start} is outside school year {school_year}")
-                periods.append(SchoolPeriod(school_year, holiday_id, str(applies_to), tuple(profiles), start, end, data.get("source")))
+                periods.append(SchoolPeriod(school_year, holiday_id, str(applies_to), tuple(profiles), start, end, source))
     return periods
 
 
@@ -449,7 +469,8 @@ def _region_profiles(path: Path, country: Country) -> list[RegionProfile]:
             valid_from, valid_until = _optional_date(row["valid_from"], here), _optional_date(row["valid_until"], here)
             if valid_from and valid_until and valid_from > valid_until:
                 raise FormatError(f"{here}: valid_from is after valid_until")
-            result.append(RegionProfile(row["code"], profile.id, valid_from, valid_until))
+            result.append(RegionProfile(row["code"], profile.id, valid_from, valid_until,
+                                        row.get("note") or None, row.get("note_local") or None))
 
     result.sort(key=lambda r: (r.code, r.valid_from or date.min))
     for a, b in zip(result, result[1:]):
@@ -471,8 +492,8 @@ def _expectations(path: Path, country: Country) -> list[dict]:
             entry["region"] = str(entry["region"])
             if entry["region"] not in country.regions:
                 raise FormatError(f"{where} {entry}: unknown region")
-        if "holiday" not in entry and "school_holiday" not in entry:
-            raise FormatError(f"{where} {entry}: set holiday or school_holiday")
+        if not {"holiday", "partial_holiday", "school_holiday"} & set(entry):
+            raise FormatError(f"{where} {entry}: set holiday, partial_holiday or school_holiday")
     return entries
 
 

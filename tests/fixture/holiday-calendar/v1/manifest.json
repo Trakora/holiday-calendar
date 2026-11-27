@@ -8,12 +8,12 @@
   "attribution": "Trakora Holiday Calendar, CC BY 4.0. Contains data from: Federal Statistical Office of Germany (Destatis), municipality register and Census 2022",
   "version": "2026.02.01",
   "release_seq": 2,
-  "released_at": "2026-10-27T09:51:45+00:00",
+  "released_at": "2026-11-27T09:20:05+00:00",
   "first_date": "2027-01-01",
   "last_date": "2027-12-31",
   "database": {
     "path": "latest/holiday_calendar.duckdb",
-    "sha256": "f0730272f613fc376262a058c09b952327afc77dcd31153a77a6c1b42dd30fe4",
+    "sha256": "16fba5241e15e6faa68c3b628da5eefdbe4ca2377b76dd2cafd11401c79dd897",
     "bytes": 2895872
   },
   "tables": [
@@ -217,7 +217,7 @@
       "primary_key": [
         "calendar_profile_id"
       ],
-      "rows": 18,
+      "rows": 22,
       "columns": [
         {
           "name": "calendar_profile_id",
@@ -268,13 +268,13 @@
       "snapshot": {
         "parquet": {
           "path": "releases/2026.02.01/dim_calendar_profile.parquet",
-          "sha256": "d93d741b27512cd7b1762ab0d7e9d388b26cd95d6be893f7b9b4dd4747b1f714",
-          "bytes": 2707
+          "sha256": "e6f338fdcd7fe17ce1763bd77ad22ceb63f85c6b9f092637629ee8b22e22c361",
+          "bytes": 3012
         },
         "csv": {
           "path": "latest/dim_calendar_profile.csv",
-          "sha256": "4df0b2b0349029e5245c4b1691e6fc09361398ce696cb5ac0819ba5154eb0fe4",
-          "bytes": 1866
+          "sha256": "cbc57e3199afbadb1be202501e2da90ee948b57d5a398f810dd64b37b5680fe2",
+          "bytes": 2622
         }
       }
     },
@@ -335,7 +335,7 @@
         "applies_to",
         "date_rule"
       ],
-      "rows": 27,
+      "rows": 31,
       "columns": [
         {
           "name": "country_code",
@@ -396,18 +396,23 @@
           "name": "note",
           "type": "VARCHAR",
           "description": "Note"
+        },
+        {
+          "name": "is_partial",
+          "type": "BOOLEAN",
+          "description": "Applies only in some localities of each region with these profiles, so it is not a public holiday of the region as a whole. See partial_holiday_id in fact_calendar_day"
         }
       ],
       "snapshot": {
         "parquet": {
           "path": "releases/2026.02.01/holiday_rule.parquet",
-          "sha256": "1bd08a99cc137e8863978cf22bd6048de74364e3ab1e0a25abddfadc104abb27",
-          "bytes": 4730
+          "sha256": "9f744a9e282a218550aebfc6dc1275d72dcc137d4c36faa8615777d51b61c415",
+          "bytes": 5015
         },
         "csv": {
           "path": "latest/holiday_rule.csv",
-          "sha256": "c597e02ccadfb43a18b260fd53611832edcdc8220cfde0de0163be5c7ab69a0f",
-          "bytes": 3468
+          "sha256": "c856421ed1cf443ad29401147ba60a1d30bf8f0cda7bc8a371a0339c6abe728f",
+          "bytes": 4584
         }
       }
     },
@@ -419,7 +424,7 @@
         "applies_to",
         "start_date"
       ],
-      "rows": 1908,
+      "rows": 1907,
       "columns": [
         {
           "name": "country_code",
@@ -460,13 +465,13 @@
       "snapshot": {
         "parquet": {
           "path": "releases/2026.02.01/school_holiday_period.parquet",
-          "sha256": "6dc3ed47c1c1a0268687d5ccb4731f65fa849d99320c011ca077964f30342da8",
-          "bytes": 8795
+          "sha256": "7add767cf3c478eff51a632e53ac5539ae28e1289aabb97cf07b75d854c97e80",
+          "bytes": 9862
         },
         "csv": {
           "path": "latest/school_holiday_period.csv",
-          "sha256": "b1632a8b03bbd721710fa093c57bd239707894b0b505c5262e4560e149aa6787",
-          "bytes": 228841
+          "sha256": "c042f84a0ca83525779c35e7371f83d87a1b73213647fa895c0bfb2444f215f0",
+          "bytes": 228865
         }
       }
     },
@@ -595,18 +600,28 @@
           "name": "valid_until",
           "type": "DATE",
           "description": "Valid until, inclusive; 9999-12-31 for the current assignment"
+        },
+        {
+          "name": "note",
+          "type": "VARCHAR",
+          "description": "Note on the assignment, e.g. the localities where a partial holiday applies, English"
+        },
+        {
+          "name": "note_local",
+          "type": "VARCHAR",
+          "description": "Note in the language of the country"
         }
       ],
       "snapshot": {
         "parquet": {
           "path": "releases/2026.02.01/bridge_region_profile.parquet",
-          "sha256": "2a6584f6af3815c8e33d05be1abd48891feee6ce9d036686045152048ed2f8ef",
-          "bytes": 1165
+          "sha256": "2ef3bfbd29b03a35564628937ca34398a789dcd472f6226b1474c7d952e480de",
+          "bytes": 1363
         },
         "csv": {
           "path": "latest/bridge_region_profile.csv",
-          "sha256": "7336fcfc41a6be3dc0aa0a4bf00cd7639518a70eac6056d6c018929bebbfd2b1",
-          "bytes": 3228
+          "sha256": "6fa4aa694008bdbc1bd920b25c67927c2b56a77d1ad1a322b8dff95815028da2",
+          "bytes": 3402
         }
       }
     },
@@ -617,7 +632,7 @@
         "calendar_profile_id",
         "date"
       ],
-      "rows": 6570,
+      "rows": 8030,
       "columns": [
         {
           "name": "date_key",
@@ -738,18 +753,33 @@
           "name": "hours_in_day",
           "type": "INTEGER",
           "description": "Hours of the day in local time: 23 or 25 on days with a daylight saving switch"
+        },
+        {
+          "name": "partial_holiday_id",
+          "type": "VARCHAR",
+          "description": "Public holiday that applies only in some localities of the regions with this profile, e.g. Corpus Christi in Bautzen. Not counted in is_public_holiday and is_workday; the localities are in bridge_region_profile.note"
+        },
+        {
+          "name": "partial_holiday_name",
+          "type": "VARCHAR",
+          "description": "Name of the partial holiday, English"
+        },
+        {
+          "name": "partial_holiday_name_local",
+          "type": "VARCHAR",
+          "description": "Name of the partial holiday in the language of the country"
         }
       ],
       "snapshot": {
         "parquet": {
           "path": "releases/2026.02.01/fact_calendar_day.parquet",
-          "sha256": "0ae50950ef1c4ba53b80dc48e980b25dfeea9820a5a07464421975fabc258113",
-          "bytes": 29697
+          "sha256": "3918039048a4dc58058a719abb5f557dd59830bd723cbdea358510f9cb7b688e",
+          "bytes": 31557
         },
         "csv": {
           "path": "latest/fact_calendar_day.csv",
-          "sha256": "29376f313f64a0b21db4fa45942041b72c1cf35e2fbde608c69e9b3431619287",
-          "bytes": 764294
+          "sha256": "1cc40b04c89a2e520cc40550cb6490b56db74f339768bad3dacd9e6c1046f2b9",
+          "bytes": 962275
         }
       }
     },
@@ -780,7 +810,7 @@
         {
           "name": "population_public_holiday",
           "type": "BIGINT",
-          "description": "Population in regions with a public holiday"
+          "description": "Population in regions with a public holiday. Regions where it applies only in some localities count as without"
         },
         {
           "name": "share_public_holiday",
@@ -816,7 +846,7 @@
     {
       "version": "2026.01.15",
       "release_seq": 1,
-      "released_at": "2026-10-27T09:51:45+00:00",
+      "released_at": "2026-11-27T09:20:05+00:00",
       "changes": [
         {
           "table": "dim_date",
@@ -850,17 +880,17 @@
         },
         {
           "table": "dim_calendar_profile",
-          "upserts": 18,
+          "upserts": 22,
           "deletes": 0,
           "parquet": {
             "path": "changes/dim_calendar_profile/2026.01.15.parquet",
-            "sha256": "9f8a8871c2d671c13fbc83f82f3cc80fec2e7203d75f9c5223234e13786e8bb2",
-            "bytes": 3139
+            "sha256": "f45017a7910269ca0ab516e74693b00ed8240e5bbca42607f2107763aa831d74",
+            "bytes": 3444
           },
           "csv": {
             "path": "changes/dim_calendar_profile/2026.01.15.csv",
-            "sha256": "cd695a4bc5a8b4fb695691997ed4c229f8b92c3f0ff01f76f4aaaed049173285",
-            "bytes": 2045
+            "sha256": "12acda485851e2ba383e90f4bc63654ec8061c1474a30be386526ca31c209ecf",
+            "bytes": 2837
           }
         },
         {
@@ -880,32 +910,32 @@
         },
         {
           "table": "holiday_rule",
-          "upserts": 27,
+          "upserts": 31,
           "deletes": 0,
           "parquet": {
             "path": "changes/holiday_rule/2026.01.15.parquet",
-            "sha256": "f56ff61f4d655e00df4f75e9983a52c81d6e827c8d9896bfb910bcb0587c9190",
-            "bytes": 5163
+            "sha256": "3bac2c6f2b5cf68596ea257bee197048e0d13b92a007bc3693369fa11b8440a0",
+            "bytes": 5337
           },
           "csv": {
             "path": "changes/holiday_rule/2026.01.15.csv",
-            "sha256": "68409318aea27d81cc5affbc10ee64834e800428092f31f4929d48dd49a47773",
-            "bytes": 3728
+            "sha256": "a1d18ad63e9be923e35e65777342ae7fd09c3484a04040ee39e8a91876538da7",
+            "bytes": 4685
           }
         },
         {
           "table": "school_holiday_period",
-          "upserts": 1908,
+          "upserts": 1907,
           "deletes": 0,
           "parquet": {
             "path": "changes/school_holiday_period/2026.01.15.parquet",
-            "sha256": "00b59fa97056c279a0bb0dd27cd387f7870342d6ce54f5db0638fa183a194b7d",
-            "bytes": 9233
+            "sha256": "63ef2b8930a5e167604d84ebdaee9a5b312f3decbcc930847bed95843a015f54",
+            "bytes": 10306
           },
           "csv": {
             "path": "changes/school_holiday_period/2026.01.15.csv",
-            "sha256": "759404a9c095cb6314c6a284503c74aa61022f7cab8ac3e466c7bb76770c8c16",
-            "bytes": 246030
+            "sha256": "5c4ec04770d0098cef7a460d577b064bd5256a41e6f4fcc24f3775174533f667",
+            "bytes": 246045
           }
         },
         {
@@ -940,17 +970,17 @@
         },
         {
           "table": "fact_calendar_day",
-          "upserts": 6570,
+          "upserts": 8030,
           "deletes": 0,
           "parquet": {
             "path": "changes/fact_calendar_day/2026.01.15.parquet",
-            "sha256": "c708e863e85c9b54bf9f92c6d92d2752bb1ea36381d0f57d823ece10247b9853",
-            "bytes": 26163
+            "sha256": "9a9b98abd1a9c3f26ea62eb841f7aca10c16b657a3148c3978f7a218b78885ac",
+            "bytes": 26857
           },
           "csv": {
             "path": "changes/fact_calendar_day/2026.01.15.csv",
-            "sha256": "0c64920caa498c3e69fb7025f40c1ebffd11b44b57efdb697a5a2c4b648ab560",
-            "bytes": 823694
+            "sha256": "aabcc33c7989d520b67103647e274c8463ef2fe7235b968b56346e5aa64fb013",
+            "bytes": 1010158
           }
         },
         {
@@ -973,7 +1003,7 @@
     {
       "version": "2026.02.01",
       "release_seq": 2,
-      "released_at": "2026-10-27T09:51:45+00:00",
+      "released_at": "2026-11-27T09:20:05+00:00",
       "changes": [
         {
           "table": "dim_date",
@@ -991,33 +1021,48 @@
           }
         },
         {
+          "table": "holiday_rule",
+          "upserts": 31,
+          "deletes": 0,
+          "parquet": {
+            "path": "changes/holiday_rule/2026.02.01.parquet",
+            "sha256": "aaad36ef770ce9f96835fe01d446aafab8708cbdbeec8d16ce8a8563b80b9754",
+            "bytes": 5450
+          },
+          "csv": {
+            "path": "changes/holiday_rule/2026.02.01.csv",
+            "sha256": "bb13ff5b91e147759239d44a873325057b05ce1a7e0d4ba833c8e5dea0fa2d4c",
+            "bytes": 4880
+          }
+        },
+        {
           "table": "bridge_region_profile",
           "upserts": 79,
           "deletes": 79,
           "parquet": {
             "path": "changes/bridge_region_profile/2026.02.01.parquet",
-            "sha256": "36336c06529dfc1f06734e0564e0c578415b8a4cb57af498b73ac17a14b90683",
-            "bytes": 1795
+            "sha256": "cbee1aa62c3b80b414101c0e3315a7384199baadbd8e73c45e88f23d183c68d6",
+            "bytes": 1993
           },
           "csv": {
             "path": "changes/bridge_region_profile/2026.02.01.csv",
-            "sha256": "2a742771070040f084489d4c967fabe577ba182073c5e00f40322af83c92d7ba",
-            "bytes": 7842
+            "sha256": "fb19a45ecd9bfe819aa75015f33f9876ffdd46aeab52961460b0a552dedaf49d",
+            "bytes": 8174
           }
         },
         {
           "table": "fact_calendar_day",
-          "upserts": 6570,
-          "deletes": 6570,
+          "upserts": 8030,
+          "deletes": 8030,
           "parquet": {
             "path": "changes/fact_calendar_day/2026.02.01.parquet",
-            "sha256": "9b4607e3669ccb663f2f21d51577d78883c5e878796eb66c447670ea203bea66",
-            "bytes": 37769
+            "sha256": "421836d01dee06456b4a65a0dc5a70326c0e2157dac637292a3c8796dd6cf95d",
+            "bytes": 40494
           },
           "csv": {
             "path": "changes/fact_calendar_day/2026.02.01.csv",
-            "sha256": "54fcb5a659418172c736255c4833db6a5669b6e991a8f1befb8bd0c0145a702a",
-            "bytes": 1646753
+            "sha256": "7ac83eb64a3f1513f4153efa8f50fa361209a74b7516cc90a134a4992ee0b727",
+            "bytes": 2068428
           }
         },
         {

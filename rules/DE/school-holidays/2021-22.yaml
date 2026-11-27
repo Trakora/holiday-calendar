@@ -4,7 +4,7 @@ source: https://www.kmk.org/fileadmin/Dateien/pdf/Ferienkalender/FER2021_22-neu.
 periods:
   DE-BB:
     autumn: 2021-10-11/2021-10-23
-    christmas: 2021-12-23/2021-12-31
+    christmas: { dates: 2021-12-20/2021-12-31, source: https://mgs.brandenburg.de/sixcms/media.php/9/646_21_Kabinett_Corona_SARS-CoV-2-EindaemmungsVO20211123.pdf }
     winter: 2022-01-31/2022-02-05
     easter: 2022-04-11/2022-04-23
     summer: 2022-07-07/2022-08-20
@@ -95,7 +95,7 @@ periods:
     summer: 2022-07-18/2022-08-26
   DE-ST:
     autumn: 2021-10-25/2021-10-30
-    christmas: 2021-12-22/2022-01-08
+    christmas: { dates: 2021-12-20/2022-01-08, source: https://presse.sachsen-anhalt.de/wp-content/uploads/pdf/staatskanzlei_23_11_2021_Pressemitteilung_praesenzpflicht-wird-aufgehoben-weihnachtsferien-in-sachsen-anhalt-beginnen-frueher.pdf }
     winter: 2022-02-12/2022-02-19
     easter: 2022-04-11/2022-04-16
     whitsun: 2022-05-23/2022-05-28

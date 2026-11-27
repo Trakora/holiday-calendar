@@ -1,6 +1,6 @@
 # Known dates, checked on every pull request. Add one for every rule you add or change.
-# "region" is the AGS of a municipality, "profile" a calendar profile. "holiday" and
-# "school_holiday" are the expected id, or null for none.
+# "region" is the AGS of a municipality, "profile" a calendar profile. "holiday",
+# "partial_holiday" and "school_holiday" are the expected id, or null for none.
 
 # In Bavaria, Assumption Day applies only in predominantly Catholic municipalities
 - { date: 2026-08-15, region: "09162000", holiday: assumption-day }  # Munich
@@ -49,3 +49,38 @@
 # Easter and Whit Sunday are explicit holidays only in Brandenburg
 - { date: 2026-04-05, profile: DE-BB, holiday: easter-sunday }
 - { date: 2026-04-05, profile: DE-BE, holiday: null }
+
+# Corpus Christi in Saxony
+- { date: 2027-05-27, region: "14625080", holiday: corpus-christi }                         # Crostwitz
+- { date: 2010-06-03, region: "14625080", holiday: corpus-christi }
+- { date: 2027-05-27, region: "14625640", holiday: corpus-christi }                         # Wittichenau
+- { date: 2027-05-27, region: "14625020", holiday: null, partial_holiday: corpus-christi }  # Bautzen
+- { date: 2027-05-27, region: "14625280", holiday: null, partial_holiday: corpus-christi }  # Königswartha
+- { date: 2027-05-27, region: "14625420", holiday: null, partial_holiday: null }            # Oßling
+- { date: 2027-05-27, region: "14612000", holiday: null, partial_holiday: null }            # Dresden
+- { date: 2027-11-17, region: "14625080", holiday: repentance-day }
+
+# Corpus Christi in Thuringia
+- { date: 2027-05-27, region: "16061115", holiday: corpus-christi }                         # Leinefelde-Worbis
+- { date: 2027-05-27, region: "16061118", holiday: corpus-christi }                         # Dingelstädt
+- { date: 2027-05-27, region: "16063032", holiday: corpus-christi }                         # Geisa
+- { date: 2027-05-27, region: "16064074", holiday: null, partial_holiday: corpus-christi }  # Südeichsfeld
+- { date: 2027-05-27, region: "16063015", holiday: null, partial_holiday: corpus-christi }  # Dermbach
+- { date: 2027-05-27, region: "16064071", holiday: null, partial_holiday: null }            # Unstruttal
+- { date: 2027-05-27, region: "16064046", holiday: null, partial_holiday: null }            # Mühlhausen
+- { date: 2027-05-27, region: "16051000", holiday: null, partial_holiday: null }            # Erfurt
+- { date: 2027-09-20, region: "16061115", holiday: childrens-day }
+
+# School holidays changed during the pandemic
+- { date: 2021-02-17, profile: DE-BY, school_holiday: null }
+- { date: 2020-12-21, profile: DE-BY, school_holiday: christmas }
+- { date: 2020-12-21, profile: DE-NI, school_holiday: christmas }
+- { date: 2021-01-08, profile: DE-NW, school_holiday: christmas }
+- { date: 2020-12-21, profile: DE-SN, school_holiday: christmas }
+- { date: 2021-02-01, profile: DE-SN, school_holiday: winter }
+- { date: 2021-02-10, profile: DE-SN, school_holiday: null }
+- { date: 2021-03-29, profile: DE-SN, school_holiday: easter }
+- { date: 2021-01-25, profile: DE-TH, school_holiday: winter }
+- { date: 2021-02-08, profile: DE-TH, school_holiday: null }
+- { date: 2021-12-20, profile: DE-BB, school_holiday: christmas }
+- { date: 2021-12-20, profile: DE-ST, school_holiday: christmas }

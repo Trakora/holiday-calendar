@@ -43,6 +43,8 @@ def show(country, year: int, only: str | None) -> None:
     days: dict[str, list[str]] = {}
     for day, profile, rule in country.public_holidays(year, year):
         days.setdefault(profile, []).append(f"{day}  {rule.name_local}")
+    for day, profile, rule in country.public_holidays(year, year, partial=True):
+        days.setdefault(profile, []).append(f"{day}  {rule.name_local} (only in parts of each region)")
     for period in country.school_periods:
         if period.start.year <= year <= period.end.year:
             for profile in period.profiles:
